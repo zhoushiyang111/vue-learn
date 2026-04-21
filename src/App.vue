@@ -22,12 +22,16 @@
       <button @click="updateContent" class="btn">更新内容</button>
       <button @click="resetContent" class="btn">还原原样</button>
     </div>
+    
+    <!-- 表单组件 -->
+    <FormComponent />
   </div>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue'
 import VueSlot from './components/vue-slot.vue'
+import FormComponent from './components/FormComponent.vue'
 
 // 插槽名称
 const headerSlot = ref('header')
