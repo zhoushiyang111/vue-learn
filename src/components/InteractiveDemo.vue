@@ -128,7 +128,7 @@
               <label>数量:</label>
               <div class="counter-controls">
                 <button 
-                  @click="if(product.quantity > 1) product.quantity--" 
+                  @click="decreaseQuantity" 
                   class="btn-small"
                 >-</button>
                 <span class="count-display">{{ product.quantity }}</span>
@@ -426,6 +426,13 @@ const product = reactive({
   quantity: 1,
   discount: 0
 })
+
+// 减少数量（至少为1）
+const decreaseQuantity = () => {
+  if (product.quantity > 1) {
+    product.quantity--
+  }
+}
 
 // 计算属性 - 会自动追踪依赖
 const originalPrice = computed(() => {
